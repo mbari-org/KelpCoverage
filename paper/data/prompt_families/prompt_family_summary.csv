@@ -1,0 +1,16 @@
+target,family,prompt,n_images,detection_rate,area_mean_pct,area_std_pct
+otter,common,otter,2,0.50,0.044,0.037
+otter,generic,marine mammal,2,1.00,0.103,0.069
+otter,morphological,small brown furry animal floating,2,1.00,0.383,0.213
+otter,plural,sea otters,2,0.50,0.083,0.077
+otter,scientific,Enhydra lutris,2,1.00,0.084,0.014
+pinniped,common,seal,1,1.00,0.100,0.000
+pinniped,generic,pinniped,1,0.00,0.000,0.000
+pinniped,morphological,gray marine mammal floating,1,1.00,0.101,0.000
+pinniped,plural,seals,1,1.00,0.057,0.000
+pinniped,scientific,Phoca vitulina,1,0.00,0.000,0.000
+velella,common,by-the-wind sailor,1,1.00,0.064,0.000
+velella,generic,jellyfish,1,0.00,0.000,0.000
+velella,morphological,small blue oval floating organism,1,1.00,0.032,0.000
+velella,plural,by-the-wind sailors,1,1.00,0.031,0.000
+velella,scientific,Velella velella,1,1.00,0.041,0.000

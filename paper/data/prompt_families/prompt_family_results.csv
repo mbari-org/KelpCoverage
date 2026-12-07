@@ -1,0 +1,21 @@
+target,family,prompt,image,detected,mask_area_pct,runtime_s
+otter,common,otter,trinity-2_20231109T191204_DSC05236,1,0.0806,34.2
+otter,common,otter,trinity-2_20231109T191204_DSC05385,0,0.0066,32.0
+otter,generic,marine mammal,trinity-2_20231109T191204_DSC05236,1,0.0341,28.6
+otter,generic,marine mammal,trinity-2_20231109T191204_DSC05385,1,0.1712,31.0
+otter,scientific,Enhydra lutris,trinity-2_20231109T191204_DSC05236,1,0.0976,30.4
+otter,scientific,Enhydra lutris,trinity-2_20231109T191204_DSC05385,1,0.0702,29.4
+otter,morphological,small brown furry animal floating,trinity-2_20231109T191204_DSC05236,1,0.5961,26.5
+otter,morphological,small brown furry animal floating,trinity-2_20231109T191204_DSC05385,1,0.1700,28.4
+otter,plural,sea otters,trinity-2_20231109T191204_DSC05236,1,0.1599,28.2
+otter,plural,sea otters,trinity-2_20231109T191204_DSC05385,0,0.0067,28.5
+velella,common,by-the-wind sailor,trinity-2_20250422T171024_NewBrighton_DSC01657,1,0.0638,28.5
+velella,generic,jellyfish,trinity-2_20250422T171024_NewBrighton_DSC01657,0,0.0000,28.0
+velella,scientific,Velella velella,trinity-2_20250422T171024_NewBrighton_DSC01657,1,0.0413,27.9
+velella,morphological,small blue oval floating organism,trinity-2_20250422T171024_NewBrighton_DSC01657,1,0.0321,28.5
+velella,plural,by-the-wind sailors,trinity-2_20250422T171024_NewBrighton_DSC01657,1,0.0309,26.1
+pinniped,common,seal,trinity-2_20241021T184730_MossLanding_DSC01860,1,0.1002,28.5
+pinniped,generic,pinniped,trinity-2_20241021T184730_MossLanding_DSC01860,0,0.0000,28.1
+pinniped,scientific,Phoca vitulina,trinity-2_20241021T184730_MossLanding_DSC01860,0,0.0000,28.7
+pinniped,morphological,gray marine mammal floating,trinity-2_20241021T184730_MossLanding_DSC01860,1,0.1008,28.5
+pinniped,plural,seals,trinity-2_20241021T184730_MossLanding_DSC01860,1,0.0571,28.8

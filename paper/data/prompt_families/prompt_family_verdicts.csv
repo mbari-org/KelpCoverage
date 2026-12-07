@@ -1,0 +1,16 @@
+target,family,prompt,cov_pct,verdict
+otter,common,otter,0.044,partial
+otter,generic,marine mammal,0.103,partial
+otter,morphological,small brown furry animal floating,0.383,partial
+otter,plural,sea otters,0.083,partial
+otter,scientific,Enhydra lutris,0.084,none
+pinniped,common,seal,0.100,full
+pinniped,generic,pinniped,0.000,none
+pinniped,morphological,gray marine mammal floating,0.101,full
+pinniped,plural,seals,0.057,partial
+pinniped,scientific,Phoca vitulina,0.000,none
+velella,common,by-the-wind sailor,0.064,partial
+velella,generic,jellyfish,0.000,none
+velella,morphological,small blue oval floating organism,0.032,partial
+velella,plural,by-the-wind sailors,0.031,partial
+velella,scientific,Velella velella,0.041,partial

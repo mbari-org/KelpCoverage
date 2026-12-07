@@ -1,0 +1,22 @@
+{
+  "_comment": "Kelp prompt families over four frames. Only DSC02484 and DSC01961 contain kelp; the otter (DSC05289) and Velella (DSC01657) frames measure specificity, since a prompt that reports canopy there is a false positive. Image paths follow the layout download_paper_images.py writes.",
+  "targets": {
+    "kelp": {
+      "images": [
+        "images/trinity-2/20250618T165438/trinity-2_20250618T165438_Seymour_DSC02484.JPG",
+        "images/trinity-2/20250404T173830/trinity-2_20250404T173830_Seymour_DSC01961.JPG",
+        "images/trinity-2/20231109T191204/trinity-2_20231109T191204_DSC05289.JPG",
+        "images/trinity-2/20250422T171024/trinity-2_20250422T171024_NewBrighton_DSC01657.JPG"
+      ],
+      "prompts": {
+        "common": "giant kelp",
+        "generic": "kelp",
+        "scientific": "Macrocystis pyrifera",
+        "morphological": "floating brown kelp canopy",
+        "contextual": "kelp floating on ocean water",
+        "plural": "kelp fronds",
+        "surface": "surface kelp canopy"
+      }
+    }
+  }
+}
