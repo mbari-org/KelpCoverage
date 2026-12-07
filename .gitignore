@@ -212,3 +212,16 @@ ENV/
 /site
 
 # End of https://www.gitignore.io/api/macos,linux,django,python,pycharm
+
+# kelp-coverage working data
+images/
+results/
+tator_*.csv
+api.txt
+*.pt
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+kelp_demo/
