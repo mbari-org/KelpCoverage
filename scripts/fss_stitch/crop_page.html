@@ -1,0 +1,53 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>{title}</title>
+<style>
+body{{margin:0;background:#111;color:#eee;font:14px/1.4 sans-serif}}
+#bar{{padding:10px 14px;background:#222;display:flex;align-items:center;gap:14px;flex-wrap:wrap}}
+#bar h3{{margin:0;font-size:15px}}
+button{{padding:6px 18px;background:#080;color:#fff;border:none;border-radius:4px;
+        cursor:pointer;font-size:14px}}
+button:disabled{{background:#555;cursor:default}}
+#st{{color:#8f8;font-size:13px}}
+canvas{{display:block;cursor:crosshair}}
+</style></head><body>
+<div id="bar">
+  <h3>{title}</h3>
+  <button id="btn" disabled onclick="submit()">Confirm crop</button>
+  <span id="st">Move mouse over the target — {crop_w}×{crop_h} px box follows. Click to lock.</span>
+</div>
+<canvas id="c"></canvas>
+<script>
+const SCALE={scale:.6f},OW={ow},OH={oh},CW={dcw},CH={dch},OCW={crop_w},OCH={crop_h};
+const img=new Image(),c=document.getElementById('c'),ctx=c.getContext('2d');
+let locked=null;
+img.onload=()=>{{c.width=img.width;c.height=img.height;redraw(img.width/2,img.height/2,false)}};
+img.src='data:image/jpeg;base64,{b64}';
+function clamp(mx,my){{return[Math.max(0,Math.min(mx-CW/2|0,img.width-CW)),
+                               Math.max(0,Math.min(my-CH/2|0,img.height-CH))]}}
+function redraw(mx,my,lk){{
+  const[x0,y0]=lk?locked:clamp(mx,my);
+  ctx.drawImage(img,0,0);
+  ctx.strokeStyle=lk?'cyan':'lime';ctx.lineWidth=2;
+  if(lk){{ctx.fillStyle='rgba(0,255,255,.12)';ctx.fillRect(x0,y0,CW,CH)}}
+  ctx.strokeRect(x0,y0,CW,CH);
+  const ox=Math.round(x0/SCALE),oy=Math.round(y0/SCALE);
+  document.getElementById('st').textContent=(lk?'Locked at ':'Hover: ')
+    +`(${{ox}},${{oy}}) in original — ${{OCW}}×${{OCH}} px`;
+}}
+c.addEventListener('mousemove',e=>{{
+  if(locked)return;
+  const r=c.getBoundingClientRect();redraw(e.clientX-r.left,e.clientY-r.top,false);
+}});
+c.addEventListener('click',e=>{{
+  const r=c.getBoundingClientRect();
+  locked=clamp(e.clientX-r.left,e.clientY-r.top);
+  redraw(0,0,true);document.getElementById('btn').disabled=false;
+}});
+function submit(){{
+  if(!locked)return;
+  const ox=Math.max(0,Math.min(Math.round(locked[0]/SCALE),OW-OCW));
+  const oy=Math.max(0,Math.min(Math.round(locked[1]/SCALE),OH-OCH));
+  fetch('/result',{{method:'POST',headers:{{'Content-Type':'application/json'}},
+    body:JSON.stringify({{crop:[ox,oy,ox+OCW,oy+OCH]}})}})
+    .then(()=>document.body.innerHTML='<div style="padding:24px;color:#4f4;font:18px sans-serif">✓ Crop confirmed — return to terminal.</div>');
+}}
+</script></body></html>
