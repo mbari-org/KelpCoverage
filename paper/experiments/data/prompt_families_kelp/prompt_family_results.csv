@@ -1,0 +1,29 @@
+target,family,prompt,image,detected,mask_area_pct,runtime_s
+kelp,common,giant kelp,trinity-2_20250618T165438_Seymour_DSC02484,1,37.2880,38.1
+kelp,common,giant kelp,trinity-2_20250404T173830_Seymour_DSC01961,1,3.2644,30.6
+kelp,common,giant kelp,trinity-2_20231109T191204_DSC05289,1,4.3925,34.5
+kelp,common,giant kelp,trinity-2_20250422T171024_NewBrighton_DSC01657,0,0.0000,28.4
+kelp,generic,kelp,trinity-2_20250618T165438_Seymour_DSC02484,1,35.1292,27.9
+kelp,generic,kelp,trinity-2_20250404T173830_Seymour_DSC01961,1,0.6242,30.9
+kelp,generic,kelp,trinity-2_20231109T191204_DSC05289,1,4.4819,28.6
+kelp,generic,kelp,trinity-2_20250422T171024_NewBrighton_DSC01657,0,0.0000,31.5
+kelp,scientific,Macrocystis pyrifera,trinity-2_20250618T165438_Seymour_DSC02484,1,14.0704,27.9
+kelp,scientific,Macrocystis pyrifera,trinity-2_20250404T173830_Seymour_DSC01961,0,0.0000,28.1
+kelp,scientific,Macrocystis pyrifera,trinity-2_20231109T191204_DSC05289,1,1.7666,28.2
+kelp,scientific,Macrocystis pyrifera,trinity-2_20250422T171024_NewBrighton_DSC01657,0,0.0000,28.4
+kelp,morphological,floating brown kelp canopy,trinity-2_20250618T165438_Seymour_DSC02484,1,37.2864,28.1
+kelp,morphological,floating brown kelp canopy,trinity-2_20250404T173830_Seymour_DSC01961,1,2.8048,27.8
+kelp,morphological,floating brown kelp canopy,trinity-2_20231109T191204_DSC05289,1,4.3481,28.6
+kelp,morphological,floating brown kelp canopy,trinity-2_20250422T171024_NewBrighton_DSC01657,0,0.0000,28.1
+kelp,contextual,kelp floating on ocean water,trinity-2_20250618T165438_Seymour_DSC02484,1,39.2899,28.6
+kelp,contextual,kelp floating on ocean water,trinity-2_20250404T173830_Seymour_DSC01961,1,2.7223,28.2
+kelp,contextual,kelp floating on ocean water,trinity-2_20231109T191204_DSC05289,1,4.4970,28.2
+kelp,contextual,kelp floating on ocean water,trinity-2_20250422T171024_NewBrighton_DSC01657,1,0.0154,29.2
+kelp,plural,kelp fronds,trinity-2_20250618T165438_Seymour_DSC02484,1,20.6944,28.1
+kelp,plural,kelp fronds,trinity-2_20250404T173830_Seymour_DSC01961,1,0.0555,31.3
+kelp,plural,kelp fronds,trinity-2_20231109T191204_DSC05289,1,4.0780,31.1
+kelp,plural,kelp fronds,trinity-2_20250422T171024_NewBrighton_DSC01657,0,0.0000,28.4
+kelp,surface,surface kelp canopy,trinity-2_20250618T165438_Seymour_DSC02484,1,37.2686,27.9
+kelp,surface,surface kelp canopy,trinity-2_20250404T173830_Seymour_DSC01961,0,0.0000,28.3
+kelp,surface,surface kelp canopy,trinity-2_20231109T191204_DSC05289,1,3.6438,28.6
+kelp,surface,surface kelp canopy,trinity-2_20250422T171024_NewBrighton_DSC01657,0,0.0000,27.9

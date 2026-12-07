@@ -110,6 +110,9 @@ works, the tuning options, and debugging point selection with `debug-slice`.
   method and tuning
 - [docs/reference.md](https://github.com/mbari-org/KelpCoverage/blob/main/docs/reference.md): every command and
   option, output format, Python API, development
+- [paper/README.md](https://github.com/mbari-org/KelpCoverage/blob/main/paper/README.md): survey analysis
+  scripts: SAM3, seed-point and Habitat-Mapper runs, agreement between methods, accuracy audit, threshold and
+  prompt experiments, few-shot segmentation, and figures
 
 ## License
 

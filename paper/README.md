@@ -10,6 +10,8 @@ paper/
   scripts/   one script per experiment or figure; common.py holds shared helpers
   data/      Tator image lists, hand labels, inset boxes, and per-frame results
              from which the tables are recomputed without the masks
+  experiments/  further experiments on the same imagery,
+                each explained in experiments/README.md
 ```
 
 ## What needs what

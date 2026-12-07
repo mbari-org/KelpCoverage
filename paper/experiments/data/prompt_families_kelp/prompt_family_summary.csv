@@ -1,0 +1,8 @@
+target,family,prompt,n_images,detection_rate,area_mean_pct,area_std_pct
+kelp,common,giant kelp,4,0.75,11.236,15.127
+kelp,contextual,kelp floating on ocean water,4,1.00,11.631,16.048
+kelp,generic,kelp,4,0.75,10.059,14.576
+kelp,morphological,floating brown kelp canopy,4,0.75,11.110,15.193
+kelp,plural,kelp fronds,4,0.75,6.207,8.526
+kelp,scientific,Macrocystis pyrifera,4,0.50,3.959,5.882
+kelp,surface,surface kelp canopy,4,0.50,10.228,15.683
