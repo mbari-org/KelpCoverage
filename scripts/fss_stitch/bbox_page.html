@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bbox — {label}</title>
+<style>
+body{{margin:0;background:#111;color:#eee;font:14px/1.4 sans-serif}}
+#bar{{padding:10px 14px;background:#222;display:flex;align-items:center;gap:14px;flex-wrap:wrap}}
+.btn{{padding:6px 18px;border:none;border-radius:4px;cursor:pointer;font-size:14px}}
+#ok{{background:#080;color:#fff}}#ok:disabled{{background:#555;cursor:default}}
+#un{{background:#840;color:#fff}}
+#st{{color:#8f8;font-size:13px}}
+canvas{{display:block;cursor:crosshair}}
+</style></head><body>
+<div id="bar">
+  <b>Draw bounding box(es) — {label}</b>
+  <button id="ok" class="btn" disabled onclick="submit()">✓ Confirm all</button>
+  <button id="un" class="btn" onclick="undo()">↩ Undo last</button>
+  <span id="st">Drag to draw a box</span>
+</div>
+<canvas id="c"></canvas>
+<script>
+const SCALE={scale:.6f},OW={ow},OH={oh};
+const COLS=['#0f0','#0ff','#ff0','#f80','#f0f','#f00'];
+const img=new Image(),c=document.getElementById('c'),ctx=c.getContext('2d');
+let boxes=[],drawing=false,sx=0,sy=0,mx=0,my=0;
+img.onload=()=>{{c.width=img.width;c.height=img.height;redraw()}};
+img.src='data:image/jpeg;base64,{b64}';
+function redraw(){{
+  ctx.drawImage(img,0,0);
+  boxes.forEach((b,i)=>{{
+    const col=COLS[i%COLS.length];
+    ctx.strokeStyle=col;ctx.lineWidth=2;
+    ctx.strokeRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);
+    ctx.fillStyle=col;ctx.font='bold 13px sans-serif';
+    ctx.fillText('#'+(i+1),b[0]+4,b[1]+16);
+  }});
+  if(drawing){{
+    ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+    ctx.strokeRect(Math.min(sx,mx),Math.min(sy,my),Math.abs(mx-sx),Math.abs(my-sy));
+    ctx.setLineDash([]);
+  }}
+  document.getElementById('st').textContent=boxes.length?`${{boxes.length}} box(es) drawn`:'Drag to draw a box';
+  document.getElementById('ok').disabled=boxes.length===0;
+}}
+c.addEventListener('mousedown',e=>{{const r=c.getBoundingClientRect();sx=e.clientX-r.left;sy=e.clientY-r.top;mx=sx;my=sy;drawing=true}});
+c.addEventListener('mousemove',e=>{{if(!drawing)return;const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;redraw()}});
+c.addEventListener('mouseup',e=>{{
+  if(!drawing)return;drawing=false;
+  const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+  const x0=Math.min(sx,mx),y0=Math.min(sy,my),x1=Math.max(sx,mx),y1=Math.max(sy,my);
+  if(x1-x0>4&&y1-y0>4)boxes.push([x0,y0,x1,y1]);
+  redraw();
+}});
+function undo(){{if(boxes.length){{boxes.pop();redraw()}}}}
+function submit(){{
+  const orig=boxes.map(b=>[
+    Math.max(0,Math.round(b[0]/SCALE)),Math.max(0,Math.round(b[1]/SCALE)),
+    Math.min(OW,Math.round(b[2]/SCALE)),Math.min(OH,Math.round(b[3]/SCALE))]);
+  fetch('/result',{{method:'POST',headers:{{'Content-Type':'application/json'}},
+    body:JSON.stringify({{bboxes:orig}})}})
+    .then(()=>document.body.innerHTML='<div style="padding:24px;color:#4f4;font:18px sans-serif">✓ Boxes confirmed — return to terminal.</div>');
+}}
+</script></body></html>
