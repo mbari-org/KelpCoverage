@@ -1,0 +1,45 @@
+{
+  "_comment": "Species prompt families (paper Table V and Fig. 5): the same five families for each target. Morphological prompts describe the animal only, not its surroundings. Image paths follow the layout download_paper_images.py writes.",
+  "targets": {
+    "otter": {
+      "label": "Sea otter (\\textit{Enhydra lutris})",
+      "images": [
+        "images/trinity-2/20231109T191204/trinity-2_20231109T191204_DSC05236.JPG",
+        "images/trinity-2/20231109T191204/trinity-2_20231109T191204_DSC05385.JPG"
+      ],
+      "prompts": {
+        "common": "otter",
+        "generic": "marine mammal",
+        "scientific": "Enhydra lutris",
+        "morphological": "small brown furry animal floating",
+        "plural": "sea otters"
+      }
+    },
+    "velella": {
+      "label": "By-the-wind sailor (\\textit{Velella velella})",
+      "images": [
+        "images/trinity-2/20250422T171024/trinity-2_20250422T171024_NewBrighton_DSC01657.JPG"
+      ],
+      "prompts": {
+        "common": "by-the-wind sailor",
+        "generic": "jellyfish",
+        "scientific": "Velella velella",
+        "morphological": "small blue oval floating organism",
+        "plural": "by-the-wind sailors"
+      }
+    },
+    "pinniped": {
+      "label": "Harbor seal (\\textit{Phoca vitulina})",
+      "images": [
+        "images/trinity-2/20241021T184730/trinity-2_20241021T184730_MossLanding_DSC01860.JPG"
+      ],
+      "prompts": {
+        "common": "seal",
+        "generic": "pinniped",
+        "scientific": "Phoca vitulina",
+        "morphological": "gray marine mammal floating",
+        "plural": "seals"
+      }
+    }
+  }
+}
